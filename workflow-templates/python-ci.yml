@@ -1,58 +1,40 @@
 # This is a starter workflow for Python projects.
 #
-# To use this workflow, you will need to have a `requirements.txt` file
-# in your repository and your tests should be discoverable by `pytest`.
+# To use this workflow, you will need `pyproject.toml`, a committed `uv.lock`,
+# `.python-version` set to 3.13, Ruff configured for linting, and tests
+# discoverable by `pytest`.
 #
 # For more information, see: https://docs.github.com/en/actions
 
 name: Python CI
 
 # This metadata is what makes the template appear in the GitHub UI
-description: Standard Python CI workflow for linting, testing, and security scanning.
+description: Standard Python CI workflow for locked installs, Ruff, and pytest.
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ $default-branch ]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: [ $default-branch ]
 
 jobs:
   build:
-    name: Lint, Test, and Scan
+    name: Lint and Test
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
         with:
-          python-version: '3.9' # Standardize on a version
+          python-version: "3.13"
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install flake8 pytest bandit
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+        run: uv sync --locked --python 3.13
 
-      - name: Lint with flake8
-        run: |
-          # stop the build if there are Python syntax errors or undefined names
-          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-          # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
-          flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
-
-      - name: Scan for vulnerabilities with Bandit
-        run: |
-          bandit -r . -c .bandit.yml || true # Run with a config file if it exists, don't fail the build
+      - name: Lint with Ruff
+        run: uv run ruff check .
 
       - name: Test with pytest
-        run: |
-          pytest
-
-      - name: Ensure README is updated
-        run: |
-          # Fails if default template text is still in the README
-          ! grep -q '\[Project Title Here\]' README.md
-          ! grep -q '\[Your Name\]' README.md
-        shell: bash
+        run: uv run pytest

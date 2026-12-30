@@ -4,6 +4,49 @@ This document defines standard operating procedures, environmental constraints, 
 
 These instructions apply to Cursor (Grok), Codex, Claude Code, Cline, and Gemini.
 
+## This repository
+
+`colinstiles/.github` holds org-wide community-health defaults and GitHub Actions workflow templates. It is documentation and defaults, not an application. There is no preview server.
+
+### Setup
+
+From the repository root:
+
+```bash
+bash scripts/setup.sh
+```
+
+That script installs Python 3 and PyYAML when they are missing. Failures must stop the setup; do not hide install errors.
+
+The same script is used by:
+
+- `.devcontainer/devcontainer.json`
+- `.cursor/environment.json`
+- `.github/workflows/ci.yml`
+
+### Build, test, and preview
+
+There is no application build or preview. Validate the defaults with:
+
+```bash
+python3 scripts/validate.py
+```
+
+CI runs `bash scripts/setup.sh` and `python3 scripts/validate.py` on pull requests. Both commands must fail loudly.
+
+### Secrets
+
+- This repository does not need runtime secrets.
+- Never commit `.env` files, tokens, or credentials.
+- `.gitignore` covers `.env*`.
+
+### What not to touch
+
+- Keep changes broadly applicable. These files are defaults for `colinstiles` repositories.
+- Do not invent an application, package manifest, or lockfile that this repository does not have.
+- Do not change DNS, hosting, billing, or branch protection.
+- Do not push directly to `main`. Open a pull request.
+
 ## Cursor and Grok
 
 - Cursor with Grok is the working agent in Cursor. The thread name is `.github`. Role details: `../../AGENT_ROLES.md`.
