@@ -171,8 +171,14 @@ def main() -> None:
     check_ci_workflow()
     check_workflow_template(
         "python-ci",
-        required_snippets=["3.13", "uv sync --locked", "ruff check", "pytest"],
-        forbidden_snippets=["3.9", "|| true", "--exit-zero"],
+        required_snippets=[
+            "3.13",
+            "uv sync --locked",
+            "ruff check",
+            "pytest",
+            "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+        ],
+        forbidden_snippets=["3.9", "|| true", "--exit-zero", "setup-uv@v10"],
     )
     check_workflow_template(
         "node-ci",
