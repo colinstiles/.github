@@ -1,6 +1,6 @@
 {
   "name": "Node CI",
-  "description": "Install Node dependencies, then run lint and test scripts when available.",
+  "description": "Install locked Node.js 26 LTS dependencies with npm ci, then run lint and test scripts when available.",
   "iconName": "node",
   "categories": [
     "JavaScript",
